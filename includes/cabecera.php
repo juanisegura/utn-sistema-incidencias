@@ -18,6 +18,12 @@ if ($con_menu && es_admin()) {
         'finalizadas' => ['Finalizadas', 'finalizadas.php'],
     ];
 }
+
+if ($con_menu) {
+    // Iniciales para el círculo de la persona: primera letra de las dos primeras palabras del nombre.
+    $palabras = preg_split('/\s+/', trim($_SESSION['nombre']));
+    $iniciales = mb_strtoupper(mb_substr($palabras[0], 0, 1) . mb_substr($palabras[1] ?? '', 0, 1));
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,45 +35,40 @@ if ($con_menu && es_admin()) {
 </head>
 <body>
 <?php if ($con_menu): ?>
-<input type="checkbox" id="menu-abierto" class="menu-interruptor" aria-label="Mostrar el menú">
-<aside class="lateral">
-    <a class="lateral-marca" href="<?= RAIZ ?>panel.php">
-        <strong>Mesa de ayuda</strong>
-        <span>Laboratorio de Informática</span>
-    </a>
-    <div class="lateral-usuario">
-        <strong><?= htmlspecialchars($_SESSION['nombre']) ?></strong>
-        <span><?= es_admin() ? 'Administrador' : 'Cliente' ?></span>
+<header class="encabezado">
+    <a class="marca" href="<?= RAIZ ?>panel.php">Mesa de ayuda</a>
+    <div class="encabezado-derecha">
+        <span class="lugar">Laboratorio de Informática</span>
+        <details class="persona">
+            <summary>
+                <span class="avatar" aria-hidden="true"><?= htmlspecialchars($iniciales) ?></span>
+                <span class="persona-nombre"><?= htmlspecialchars($_SESSION['nombre']) ?></span>
+            </summary>
+            <div class="persona-menu">
+                <p class="persona-cabecera">
+                    <strong><?= htmlspecialchars($_SESSION['nombre']) ?></strong>
+                    <span><?= es_admin() ? 'Administrador' : 'Cliente' ?></span>
+                </p>
+                <form method="post" action="<?= RAIZ ?>cerrar_sesion.php">
+                    <?= campo_csrf() ?>
+                    <button type="submit" class="persona-opcion">Cerrar sesión</button>
+                </form>
+            </div>
+        </details>
     </div>
-    <nav aria-label="Secciones">
-        <ul class="menu">
+</header>
+<div class="cuerpo">
+    <nav class="menu" aria-label="Secciones">
 <?php foreach ($menu as $clave => [$texto, $ruta]): ?>
-            <li><a href="<?= RAIZ . $ruta ?>"<?= $clave === $seccion ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($texto) ?></a></li>
+        <a class="menu-item" href="<?= RAIZ . $ruta ?>"<?= $clave === $seccion ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($texto) ?></a>
 <?php endforeach; ?>
-        </ul>
     </nav>
-    <div class="lateral-pie">
-        <form method="post" action="<?= RAIZ ?>cerrar_sesion.php">
-            <?= campo_csrf() ?>
-            <button type="submit" class="boton-enlace">Cerrar sesión</button>
-        </form>
-    </div>
-</aside>
-<label for="menu-abierto" class="velo" aria-hidden="true"></label>
-<div class="principal">
-    <header class="superior">
-        <label for="menu-abierto" class="boton-menu">Menú</label>
-        <span><?= htmlspecialchars($titulo) ?></span>
-    </header>
-    <main class="contenido">
+    <main class="seccion">
 <?php else: ?>
-<main class="acceso">
-    <div class="acceso-caja">
-        <div class="acceso-marca">
-            <strong>Mesa de ayuda</strong>
-            <span>Laboratorio de Informática</span>
-        </div>
+<main class="ingreso">
+    <section class="ingreso-caja">
+        <p class="marca">Mesa de ayuda <span>Laboratorio de Informática</span></p>
 <?php endif; ?>
 <?php if ($mensaje !== null): ?>
-        <p class="mensaje mensaje-<?= htmlspecialchars($mensaje['tipo']) ?>" role="status"><?= htmlspecialchars($mensaje['texto']) ?></p>
+        <p class="franja franja-<?= htmlspecialchars($mensaje['tipo']) ?>" role="status"><?= htmlspecialchars($mensaje['texto']) ?></p>
 <?php endif; ?>
