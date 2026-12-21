@@ -24,7 +24,7 @@ tp-utn-web/
 ├── includes/                  no accesible desde el navegador (.htaccess)
 │   ├── config.php             valores de la consigna para la corrección local
 │   ├── conexion.php           PDO y funciones de consulta
-│   ├── sesion.php             inicio de sesión, requiere_login(), requiere_rol()
+│   ├── sesion.php             sesión, requiere_login(), requiere_rol(), mostrar_error()
 │   ├── csrf.php               token por sesión
 │   ├── imagenes.php           validación, guardado y borrado de imágenes
 │   ├── estadisticas.php       consultas del panel del admin
@@ -32,7 +32,8 @@ tp-utn-web/
 │   ├── cabecera.php           <head>, navegación y mensajes
 │   └── pie.php
 ├── assets/
-│   └── css/estilos.css
+│   ├── css/estilos.css
+│   └── fuentes/               Inter, Barlow Condensed y JetBrains Mono (OFL)
 ├── subidas/                   imágenes; se crea una carpeta por mes (AAAA-MM)
 │   └── .htaccess              niega el acceso directo
 ├── sql/
@@ -80,7 +81,7 @@ nada. Por eso no hay una carpeta `public/` separada; lo que no debe verse desde 
 - **Errores:** mensajes concretos para el usuario («La imagen pesa 4,1 MB; el máximo es 3 MB»). Los errores de
   PDO no se muestran en pantalla fuera del entorno local.
 - **JavaScript:** no hace falta. Como mucho, un `confirm()` antes de eliminar.
-- **CSS:** una sola hoja, sin frameworks. Ver [`diseno/criterio-visual.md`](diseno/criterio-visual.md).
+- **CSS:** una sola hoja, sin frameworks; fuentes incluidas en el proyecto. Ver [`diseno/criterio-visual.md`](diseno/criterio-visual.md).
 
 ## Entorno de prueba local
 
