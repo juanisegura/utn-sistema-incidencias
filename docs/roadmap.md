@@ -14,7 +14,7 @@ plan de pruebas, criterio visual y estructura del proyecto.
 
 **Cierre:** todo requisito de la consigna tiene ID en la matriz de trazabilidad y archivo asignado.
 
-## H1 — Base · Vigente
+## H1 — Base · Terminado
 
 - `sql/phpintermedio.sql`: esquema y datos de prueba.
 - `includes/config.php`, `includes/conexion.php`, `includes/funciones.php`.

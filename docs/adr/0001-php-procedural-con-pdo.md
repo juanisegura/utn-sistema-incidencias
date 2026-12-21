@@ -10,7 +10,7 @@ configuración por defecto.
 
 ## Decisión
 
-- PHP procedural, compatible con PHP 8.0 o superior. Nada de clases propias, Composer ni frameworks.
+- PHP procedural, compatible con PHP 8.1 o superior. Nada de clases propias, Composer ni frameworks.
 - PDO con `ERRMODE_EXCEPTION`, `FETCH_ASSOC` y `EMULATE_PREPARES = false`, envuelto en tres funciones
   (`consultar`, `consultar_uno`, `ejecutar`) en `includes/conexion.php`.
 - Un archivo por pantalla o acción, con los nombres que propone la consigna.
@@ -22,6 +22,11 @@ configuración por defecto.
 - **MVC con front controller o un framework (Laravel, Slim):** más estructura de la que el trabajo necesita,
   fuera del nivel del curso, y obliga al corrector a instalar dependencias.
 - **Clases para usuario e incidencia:** no agregan nada que unas funciones no resuelvan en este tamaño.
+
+## Corrección (2026-12-21)
+
+El mínimo pasa de PHP 8.0 a 8.1: desde 8.1 `htmlspecialchars()` escapa comillas simples por defecto y se puede
+usar el tipo de retorno `never` en `redirigir()`. Los XAMPP actuales traen PHP 8.2.
 
 ## Consecuencias
 

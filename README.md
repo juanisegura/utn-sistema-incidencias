@@ -10,7 +10,7 @@ Trabajo práctico de PHP y MySQL, nivel intermedio.
 
 ## Requisitos
 
-- PHP 8.0 o superior con la extensión `pdo_mysql` (GD es opcional: sin GD el CAPTCHA pasa a ser una suma).
+- PHP 8.1 o superior con la extensión `pdo_mysql` (GD es opcional: sin GD el CAPTCHA pasa a ser una suma).
 - MySQL 5.7 / 8 o MariaDB 10.4 o superior.
 - Apache (por ejemplo, XAMPP).
 
@@ -29,8 +29,8 @@ usuario `root`, sin contraseña, base `phpintermedio`. No hace falta tocar nada.
 | Usuario | Contraseña | Rol |
 |---|---|---|
 | `admin` | `admin123` | administrador |
-| *(pendiente)* | | cliente |
-| *(pendiente)* | | cliente |
+| `lfernandez` | `alumna2026` | cliente (Lucía Fernández) |
+| `mgomez` | `docente2026` | cliente (Martín Gómez) |
 
 También se puede crear un cliente nuevo desde «Crear cuenta».
 

@@ -17,7 +17,7 @@ administrador. La consigna y su trazabilidad están en [`docs/consigna.md`](docs
 
 ## Reglas del código
 
-- PHP procedural compatible con PHP 8.0+. Sin clases propias, sin Composer, sin frameworks, sin bibliotecas
+- PHP procedural compatible con PHP 8.1+. Sin clases propias, sin Composer, sin frameworks, sin bibliotecas
   de JavaScript ni frameworks CSS ([ADR-0001](docs/adr/0001-php-procedural-con-pdo.md)).
 - Todo en español: archivos, tablas, columnas, variables, funciones, textos y comentarios. Minúsculas con
   guion bajo.
