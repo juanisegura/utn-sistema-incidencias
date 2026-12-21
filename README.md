@@ -42,21 +42,28 @@ También se puede crear un cliente nuevo desde «Crear cuenta».
   fechas, cambia el estado y responde. Para resolver o rechazar, la respuesta es obligatoria. En el panel ve
   el total, las pendientes, las finalizadas y la categoría con más incidencias.
 
-## Manejo de archivos y directorios *(pendiente: líneas exactas)*
+## Manejo de archivos y directorios
 
-Todo está en `includes/imagenes.php` y `eliminar_incidencia.php`:
+Las funciones están en `includes/imagenes.php`. Las usan `guardar_incidencia.php`, `eliminar_incidencia.php` e
+`imagen.php`.
 
-- **Tipo real:** `getimagesize()` lee la cabecera del archivo y solo acepta JPEG, PNG o WebP. La extensión
-  del archivo guardado sale del tipo detectado, no del nombre que manda el navegador.
-- **Tamaño:** máximo 3 MB.
-- **Nombre único:** `bin2hex(random_bytes(16))`.
-- **Directorio:** las imágenes van a `subidas/AAAA-MM/`; si la carpeta del mes no existe, se crea con
-  `mkdir()`.
-- **Borrado:** al eliminar una incidencia se borra su imagen con `unlink()`.
-- **Acceso:** `subidas/` no se puede abrir desde el navegador; las imágenes se muestran con `imagen.php`, que
-  verifica que la incidencia sea del usuario.
+| Requisito | Dónde |
+|---|---|
+| Tipo real con `getimagesize()`: solo JPEG, PNG o WebP. La extensión sale del tipo detectado, no del nombre | `includes/imagenes.php`, línea 28 |
+| Máximo 3 MB (`TAMANIO_MAXIMO_IMAGEN` en `includes/config.php`) | `includes/imagenes.php`, líneas 58 y 59 |
+| Carpeta del mes `subidas/AAAA-MM/`, creada con `mkdir()` si no existe | `includes/imagenes.php`, línea 79 |
+| Nombre único con `bin2hex(random_bytes(16))` | `includes/imagenes.php`, línea 84 |
+| `move_uploaded_file()` | `includes/imagenes.php`, línea 86 |
+| `unlink()` al eliminar la incidencia | `includes/imagenes.php`, línea 105, llamada desde `eliminar_incidencia.php`, línea 32 |
+| Si falla el `INSERT`, se borra la imagen recién guardada | `guardar_incidencia.php`, línea 74 |
 
-## Seguridad *(pendiente: archivos exactos)*
+`subidas/` no se puede abrir desde el navegador (`subidas/.htaccess`). Las imágenes se muestran con
+`imagen.php`, que aplica el mismo control que el detalle: la ve el dueño o el administrador.
+
+PHP tiene que aceptar archivos de al menos 3 MB (`upload_max_filesize` y `post_max_size` en `php.ini`). XAMPP
+trae 40 MB y Hostinger 128 MB. Con un PHP configurado en 2 MB, el sitio avisa que la imagen supera el máximo.
+
+## Seguridad
 
 | Requisito | Dónde |
 |---|---|
@@ -67,7 +74,7 @@ Todo está en `includes/imagenes.php` y `eliminar_incidencia.php`:
 | Validaciones en PHP | cada archivo que recibe un formulario |
 | `htmlspecialchars()` | todas las vistas |
 | CAPTCHA en el registro | `registro.php`, `captcha.php` |
-| Incidencias ajenas por ID | `ver_incidencia.php`, `eliminar_incidencia.php`, `imagen.php` |
+| Incidencias ajenas por ID: el usuario va en el `WHERE` y una ajena responde igual que una inexistente | `ver_incidencia.php`, línea 21; `imagen.php`, línea 18; `eliminar_incidencia.php`, líneas 19 y 23 |
 
 ## Decisiones
 

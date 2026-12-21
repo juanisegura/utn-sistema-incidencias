@@ -2,7 +2,7 @@
     </main>
 </div>
 <?php else: ?>
-    </div>
+    </section>
 </main>
 <?php endif; ?>
 </body>
