@@ -26,7 +26,7 @@ Datos: los del SQL de prueba. «Cliente A» y «Cliente B» son los dos clientes
 |---|---|---|---|
 | P-10 | Crear incidencia completa sin imagen | Queda `pendiente` con la fecha actual | 2026-12-21, H3: queda `pendiente`, del usuario, con la fecha de PHP; lleva al detalle con «Incidencia #0009 creada» |
 | P-11 | Crear con título vacío, prioridad inventada, categoría inexistente (neg.) | Rechaza con mensajes por campo | 2026-12-21, H3: categoría 99, prioridad «urgente», título y descripción cortos: cuatro mensajes, nada guardado |
-| P-12 | El desplegable de categorías sale de la tabla | Agregar una categoría en la base la muestra | |
+| P-12 | El desplegable de categorías sale de la tabla | Agregar una categoría en la base la muestra | 2026-12-21, H5: se agregó «Proyectores y audio» en la base y apareció en el desplegable sin tocar código |
 | P-13 | Cliente A ve sus incidencias y ninguna de B | Solo las suyas, con las seis columnas | 2026-12-21, H3: las 7 abiertas de la clienta y ninguna ajena; en «Finalizadas» solo su resuelta; el admin ve las 3 |
 | P-14 | Eliminar una pendiente propia | Se borra la fila | 2026-12-21, H3: se borra la fila; mensaje «Incidencia #0010 eliminada» |
 | P-15 | Eliminar una propia `en_proceso` mandando el POST a mano (neg.) | No se borra; mensaje | 2026-12-21, H3: la #0004 (en proceso) y una pendiente ajena siguen en la base; sin token da 400; por GET no borra |
@@ -54,6 +54,16 @@ Datos: los del SQL de prueba. «Cliente A» y «Cliente B» son los dos clientes
 | P-34 | Borrar la carpeta del mes y subir | La carpeta se vuelve a crear | 2026-12-21, H3: con `subidas/` vacía, la primera subida crea `2026-12/` |
 | P-35 | Eliminar una incidencia con imagen | Desaparecen la fila y el archivo | 2026-12-21, H3: desaparecen la fila y el archivo |
 
+## Entorno parecido a XAMPP (H5)
+
+El 2026-12-21 se repitieron las tres baterías de pruebas (H2, H3 y H4) en Apache con PHP 8.1 (la versión mínima)
+y MariaDB 10.4, con `AllowOverride All`, `root` sin contraseña, sin GD y con los límites por defecto de PHP
+(2 MB por archivo, 8 MB por envío). Todo pasó salvo lo esperable de esa configuración: el registro usa la suma
+en lugar de la imagen, una imagen de 3,5 MB recibe «La imagen supera el máximo de 3 MB» (la corta PHP antes) y
+un archivo de 20 MB rompe la página porque PHP muestra su aviso antes que el sitio (R-007). También se comprobó
+cada celda de la tabla de [`contratos/pantallas.md`](contratos/pantallas.md): un POST a `cerrar_sesion.php` sin
+sesión daba 400 y ahora vuelve a `index.php`.
+
 ## Seguridad
 
 Además de la tabla: el ID de sesión cambia al iniciar sesión (`session_regenerate_id`) y la cookie sale con
@@ -66,7 +76,7 @@ permiso» (403) a un cliente y deja pasar al administrador.
 | P-41 | Mandar campos con tipos raros (`id=abc`, arreglos en lugar de texto) (neg.) | Rechaza sin errores de PHP en pantalla | 2026-12-21: arreglos en el login y en los filtros, `id=abc` en el detalle, en eliminar y en actualizar: sin errores de PHP |
 | P-42 | Título y respuesta con `<script>alert(1)</script>` | Se muestra como texto en todas las vistas | 2026-12-21: el título (H3) y la respuesta (H4) con `<script>` salen escapados |
 | P-43 | Cliente A abre `ver_incidencia.php?id=` de una de B (neg.) | 404, igual que un ID inexistente | 2026-12-21, H3: ID ajeno e inexistente dan la misma página 404; `abc`, `-1` y `1 OR 1=1` también 404; el admin ve cualquiera |
-| P-44 | Cliente A abre `imagen.php?id=` de una de B y pide la imagen por `subidas/…` (neg.) | 404 y 403 | Parcial 2026-12-21, H3: `imagen.php` da 404 a otro cliente, 302 sin sesión y 200 al dueño y al admin. El 403 de `subidas/` lo da Apache con `.htaccess` (el servidor de prueba de PHP no lo lee): falta probarlo en XAMPP u online |
+| P-44 | Cliente A abre `imagen.php?id=` de una de B y pide la imagen por `subidas/…` (neg.) | 404 y 403 | 2026-12-21: `imagen.php` da 404 a otro cliente, 302 sin sesión y 200 al dueño y al admin (H3). Con Apache, `subidas/` e `includes/` dan 403 (H5) |
 
 ## Entrega
 

@@ -61,7 +61,7 @@ require __DIR__ . '/includes/cabecera.php';
 <?php if ($incidencia['imagen'] !== null): ?>
                     <a href="ver_incidencia.php?id=<?= (int) $incidencia['id'] ?>"><img class="miniatura" src="imagen.php?id=<?= (int) $incidencia['id'] ?>" alt="Imagen de la incidencia <?= numero_incidencia($incidencia['id']) ?>" loading="lazy"></a>
 <?php else: ?>
-                    <span class="sin-dato" aria-label="Sin imagen">—</span>
+                    <span class="sin-dato" aria-hidden="true">—</span><span class="solo-lectores">Sin imagen</span>
 <?php endif; ?>
                 </td>
                 <td class="celda-accion" data-etiqueta="">

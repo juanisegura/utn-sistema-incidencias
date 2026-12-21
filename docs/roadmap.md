@@ -49,21 +49,21 @@ falso, 3 MB + 1 byte). P-12 (categoría nueva en el desplegable) se prueba en H5
 
 **Cierre:** P-20 a P-26 en verde, con un empate de categorías cargado a propósito. P-04 también.
 
-## H5 — Revisión · Vigente
+## H5 — Revisión · Terminado
 
 - Recorrido de seguridad completo (P-40 a P-44) y revisión de cada archivo contra
   [`contratos/pantallas.md`](contratos/pantallas.md).
 - Revisión visual en escritorio y celular contra [`diseno/criterio-visual.md`](diseno/criterio-visual.md).
 - Pasada de textos y comentarios: nada de relleno, nada obvio, todo en español.
 
-**Cierre:** checklist completo de `pruebas.md` y `scripts/verificar.sh` en verde.
+**Cierre:** checklist completo de `pruebas.md` y `scripts/verificar.sh` en verde. Quedan solo P-50 y P-51, que son de H6.
 
 ## H6 — Entrega · Vigente
 
 - `README.md` final con las líneas exactas del manejo de archivos y directorios.
 - `USO_IA.txt` a partir de [`consultas-ia.md`](consultas-ia.md).
 - Export final del SQL, `scripts/empaquetar.sh` y prueba del ZIP en limpio (P-51).
-- Deploy al subdominio de Hostinger y recorrido en la URL (P-50). Solo con autorización explícita.
+- Deploy a un subdominio de `tuportafolio.com.ar` en Hostinger, sin `sql/`, `docs/` ni `scripts/` (R-010), y recorrido en la URL (P-50). Solo con autorización explícita.
 
 **Cierre:** URL funcionando, ZIP probado en una carpeta y base vacías, los cinco entregables listos.
 
