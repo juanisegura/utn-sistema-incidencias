@@ -33,7 +33,7 @@ tp-utn-web/
 │   └── pie.php
 ├── assets/
 │   ├── css/estilos.css
-│   └── fuentes/               Inter, Barlow Condensed y JetBrains Mono (OFL)
+│   └── fuentes/               IBM Plex Sans e IBM Plex Mono (OFL)
 ├── subidas/                   imágenes; se crea una carpeta por mes (AAAA-MM)
 │   └── .htaccess              niega el acceso directo
 ├── sql/

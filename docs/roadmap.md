@@ -32,14 +32,15 @@ prueba conecta y lista las categorías; `scripts/verificar.sh` en verde.
 
 **Cierre:** P-01 a P-03 y P-07 a P-09 en verde. P-04 y P-05 usan páginas de H3 y H4; `requiere_rol()` ya se probó con una página temporal.
 
-## H3 — Cliente · Vigente
+## H3 — Cliente · Terminado
 
 - `panel.php` (botonera), `crear_incidencia.php`, `guardar_incidencia.php`, `ver_incidencias.php`,
   `ver_incidencia.php`, `eliminar_incidencia.php`, `finalizadas.php`, `imagen.php`.
 - `includes/imagenes.php`.
 
 **Cierre:** P-10 a P-15 y P-30 a P-35 en verde, incluidas las negativas (ID ajeno, borrar en proceso, archivo
-falso, 3 MB + 1 byte).
+falso, 3 MB + 1 byte). P-12 (categoría nueva en el desplegable) se prueba en H5. El bloqueo de `subidas/` por
+`.htaccess` necesita Apache: se prueba en H5 con XAMPP o en H6 online.
 
 ## H4 — Administración · Vigente
 
