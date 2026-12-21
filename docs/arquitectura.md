@@ -39,6 +39,7 @@ tp-utn-web/
 │   └── phpintermedio.sql      estructura y datos de prueba
 ├── scripts/
 │   ├── verificar.sh           php -l y chequeos rápidos
+│   ├── base-local.sh          importa el SQL en los motores de prueba locales
 │   └── empaquetar.sh          arma el ZIP de entrega
 ├── docs/                      documentación interna (no va en el ZIP)
 ├── README.md
@@ -80,6 +81,21 @@ nada. Por eso no hay una carpeta `public/` separada; lo que no debe verse desde 
   PDO no se muestran en pantalla fuera del entorno local.
 - **JavaScript:** no hace falta. Como mucho, un `confirm()` antes de eliminar.
 - **CSS:** una sola hoja, sin frameworks. Ver [`diseno/criterio-visual.md`](diseno/criterio-visual.md).
+
+## Entorno de prueba local
+
+Para no depender de un XAMPP, las pruebas usan contenedores con `root` sin contraseña, igual que la
+corrección: MariaDB 10.4 (la de XAMPP, puerto 33063), MariaDB 11 (33061) y MySQL 8.4 (33062).
+`scripts/base-local.sh` importa el SQL en los tres. La aplicación apunta al de 10.4 con un
+`includes/config.local.php` que solo existe en esta máquina:
+
+```php
+<?php
+return ['db_servidor' => '127.0.0.1', 'db_puerto' => 33063];
+```
+
+Para ver las páginas alcanza con `php -S 127.0.0.1:8471` en la raíz del proyecto (el servidor de PHP no lee
+`.htaccess`; esa parte se prueba en Apache).
 
 ## Acceso a datos
 

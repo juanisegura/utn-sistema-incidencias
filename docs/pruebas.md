@@ -70,4 +70,4 @@ Datos: los del SQL de prueba. «Cliente A» y «Cliente B» son los dos clientes
 |---|---|---|---|
 | P-50 | Recorrido completo en la URL online | P-01, P-07, P-10, P-22, P-30 y P-35 pasan online | |
 | P-51 | ZIP descomprimido en una carpeta nueva, base vacía, `root` sin contraseña | Importa, inicia sesión con `admin` y funciona sin tocar archivos | |
-| P-52 | Importar `sql/phpintermedio.sql` en una base vacía | Sin errores ni advertencias | |
+| P-52 | Importar `sql/phpintermedio.sql` en una base vacía | Sin errores ni advertencias | 2026-12-21, H1: MariaDB 10.4.34, MariaDB 11.8 y MySQL 8.4 sin errores; la FK impide borrar una categoría usada |
