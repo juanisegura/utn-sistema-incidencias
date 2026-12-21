@@ -73,6 +73,12 @@ function texto_post(string $campo): string
     return is_string($valor) ? trim($valor) : '';
 }
 
+function texto_get(string $campo): string
+{
+    $valor = $_GET[$campo] ?? '';
+    return is_string($valor) ? trim($valor) : '';
+}
+
 function largo(string $texto): int
 {
     return mb_strlen($texto, 'UTF-8');
