@@ -77,3 +77,30 @@ function largo(string $texto): int
 {
     return mb_strlen($texto, 'UTF-8');
 }
+
+// Cuando un formulario vuelve con errores, los valores cargados y los errores por campo pasan por la sesión
+// para que el usuario no tenga que escribir todo de nuevo.
+function recordar_formulario(array $valores, array $errores): void
+{
+    $_SESSION['formulario'] = ['valores' => $valores, 'errores' => $errores];
+}
+
+function recuperar_formulario(): array
+{
+    $formulario = $_SESSION['formulario'] ?? ['valores' => [], 'errores' => []];
+    unset($_SESSION['formulario']);
+    return $formulario;
+}
+
+function clase_campo(array $errores, string $campo): string
+{
+    return isset($errores[$campo]) ? 'campo campo-con-error' : 'campo';
+}
+
+function error_campo(array $errores, string $campo): string
+{
+    if (!isset($errores[$campo])) {
+        return '';
+    }
+    return '<p class="error-campo" id="error-' . $campo . '">' . htmlspecialchars($errores[$campo]) . '</p>';
+}

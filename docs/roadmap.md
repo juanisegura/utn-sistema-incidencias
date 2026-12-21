@@ -24,13 +24,13 @@ plan de pruebas, criterio visual y estructura del proyecto.
 **Cierre:** `mysql < sql/phpintermedio.sql` importa sin errores en una base vacía (P-52); una página de
 prueba conecta y lista las categorías; `scripts/verificar.sh` en verde.
 
-## H2 — Acceso · Vigente
+## H2 — Acceso · Terminado
 
 - `index.php`, `iniciar_sesion.php`, `registro.php`, `guardar_usuario.php`, `captcha.php`,
   `cerrar_sesion.php`.
 - `includes/sesion.php` (`requiere_login`, `requiere_rol`) e `includes/csrf.php`.
 
-**Cierre:** P-01 a P-09 en verde.
+**Cierre:** P-01 a P-03 y P-07 a P-09 en verde. P-04 y P-05 usan páginas de H3 y H4; `requiere_rol()` ya se probó con una página temporal.
 
 ## H3 — Cliente · Vigente
 
