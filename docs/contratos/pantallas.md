@@ -73,6 +73,11 @@ reenviar) y un mensaje por campo.
 
 ### Cambio de estado (`admin/incidencias.php` → `admin/actualizar_incidencia.php`)
 
+Cada fila del listado tiene «Cambiar estado», un `<details>` con el formulario. Al guardar se vuelve al listado
+con los mismos filtros (el campo oculto `filtros` se reconstruye solo con las cuatro claves conocidas). Si hay
+un error, se reabre el formulario de esa fila con lo escrito. `finalizada_en` se completa al resolver o
+rechazar, se conserva si ya estaba finalizada y vuelve a `NULL` si se reabre.
+
 | Campo | Regla |
 |---|---|
 | `id` | entero de una incidencia existente |
