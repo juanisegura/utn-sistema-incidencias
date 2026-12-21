@@ -5,11 +5,12 @@
 
 ## Resumen
 
-H0 a H4 terminados: el sistema hace todo lo que pide la consigna. El cliente se registra, crea incidencias con
-imagen, las ve, elimina las pendientes y ve las finalizadas con la respuesta. El administrador ve todas, las
-filtra por estado, categoría y fechas, cambia el estado (con respuesta obligatoria para resolver o rechazar) y
-tiene las estadísticas en el panel. Falta H5 (revisión completa, prueba con Apache/XAMPP del bloqueo de
-`subidas/` y de una categoría nueva) y H6 (entrega: ZIP, subdominio, `USO_IA.txt`).
+H0 a H5 terminados: el sistema hace todo lo que pide la consigna y las pruebas se repitieron en Apache con
+PHP 8.1 y MariaDB 10.4, como un XAMPP. El cliente se registra, crea incidencias con imagen, las ve, elimina las
+pendientes y ve las finalizadas con la respuesta. El administrador ve todas, las filtra por estado, categoría y
+fechas, cambia el estado (con respuesta obligatoria para resolver o rechazar) y tiene las estadísticas en el
+panel. Falta H6 (entrega): el subdominio en `tuportafolio.com.ar`, el deploy, el ZIP probado en limpio y
+`USO_IA.txt`.
 
 ## Hitos
 
@@ -20,8 +21,8 @@ tiene las estadísticas en el panel. Falta H5 (revisión completa, prueba con Ap
 | H2 Acceso | Terminado | 22 pruebas con curl en verde (login, mensaje genérico, CSRF, CAPTCHA de un solo uso, validaciones del registro, cierre de sesión, ID de sesión nuevo, cookie `HttpOnly`/`SameSite`); 403 por rol; capturas en escritorio y celular. Diseño cambiado a panel con menú lateral |
 | H3 Cliente | Terminado | 33 pruebas con curl en verde: crear con y sin imagen, validaciones, tipo real, límite de 3 MB, nombres únicos, eliminar con `unlink()`, ID ajeno, `imagen.php` por rol, CSRF. Capturas en escritorio y celular. Diseño rehecho |
 | H4 Administración | Terminado | 30 pruebas con curl en verde: 403 al cliente, filtros simples y combinados, fechas inválidas, respuesta obligatoria, `finalizada_en`, vuelta con filtros, CSRF, estadísticas contra `COUNT` a mano y empate de categorías. Capturas en escritorio y celular |
-| H5 Revisión | Vigente | — |
-| H6 Entrega | Vigente | Subdominio de Hostinger a definir; deploy solo con autorización |
+| H5 Revisión | Terminado | Las tres baterías en Apache + PHP 8.1 + MariaDB 10.4 sin GD; `.htaccess` de `includes/` y `subidas/` dan 403; categoría nueva en el desplegable; matriz de pantallas completa (se corrigió cerrar sesión sin sesión); accesibilidad del botón de la persona y de «sin imagen» |
+| H6 Entrega | Vigente | Subdominio en `tuportafolio.com.ar` (pedido por Juan el 2026-12-21); deploy solo con autorización |
 
 ## Entregables
 
