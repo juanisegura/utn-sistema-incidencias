@@ -63,6 +63,17 @@ Las funciones están en `includes/imagenes.php`. Las usan `guardar_incidencia.ph
 PHP tiene que aceptar archivos de al menos 3 MB (`upload_max_filesize` y `post_max_size` en `php.ini`). XAMPP
 trae 40 MB y Hostinger 128 MB. Con un PHP configurado en 2 MB, el sitio avisa que la imagen supera el máximo.
 
+## Consultas con subconsultas
+
+Las estadísticas del panel del administrador están en `includes/estadisticas.php`:
+
+- los cuatro totales salen en una sola consulta con subconsultas escalares (líneas 6 a 12);
+- la categoría con más incidencias usa `HAVING COUNT(*) = (SELECT MAX(...) FROM (subconsulta))` (líneas 19 a
+  28). Si dos categorías empatan, se muestran las dos.
+
+Los filtros de `admin/incidencias.php` suman condiciones fijas al `WHERE` (líneas 47 a 72) y los valores van
+siempre como parámetros.
+
 ## Seguridad
 
 | Requisito | Dónde |
@@ -71,7 +82,7 @@ trae 40 MB y Hostinger 128 MB. Con un PHP configurado en 2 MB, el sitio avisa qu
 | `password_hash()` / `password_verify()` | `guardar_usuario.php`, `iniciar_sesion.php` |
 | PDO y sentencias preparadas | `includes/conexion.php` y todas las consultas |
 | Token CSRF | `includes/csrf.php`, en todo formulario `POST` |
-| Validaciones en PHP | cada archivo que recibe un formulario |
+| Validaciones en PHP | cada archivo que recibe un formulario; respuesta obligatoria para resolver o rechazar en `admin/actualizar_incidencia.php`, línea 36 |
 | `htmlspecialchars()` | todas las vistas |
 | CAPTCHA en el registro | `registro.php`, `captcha.php` |
 | Incidencias ajenas por ID: el usuario va en el `WHERE` y una ajena responde igual que una inexistente | `ver_incidencia.php`, línea 21; `imagen.php`, línea 18; `eliminar_incidencia.php`, líneas 19 y 23 |

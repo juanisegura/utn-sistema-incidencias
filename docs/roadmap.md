@@ -42,12 +42,12 @@ prueba conecta y lista las categorías; `scripts/verificar.sh` en verde.
 falso, 3 MB + 1 byte). P-12 (categoría nueva en el desplegable) se prueba en H5. El bloqueo de `subidas/` por
 `.htaccess` necesita Apache: se prueba en H5 con XAMPP o en H6 online.
 
-## H4 — Administración · Vigente
+## H4 — Administración · Terminado
 
 - `admin/incidencias.php` (listado y filtros), `admin/actualizar_incidencia.php`.
 - Estadísticas en `panel.php` con `includes/estadisticas.php`.
 
-**Cierre:** P-20 a P-26 en verde, con un empate de categorías cargado a propósito.
+**Cierre:** P-20 a P-26 en verde, con un empate de categorías cargado a propósito. P-04 también.
 
 ## H5 — Revisión · Vigente
 

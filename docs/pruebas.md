@@ -13,7 +13,7 @@ Datos: los del SQL de prueba. «Cliente A» y «Cliente B» son los dos clientes
 | P-01 | Login con `admin` / `admin123` | Entra al panel con estadísticas | 2026-12-21, H2: entra al panel de administrador |
 | P-02 | Login con clave incorrecta y con usuario inexistente (neg.) | El mismo mensaje en los dos casos | 2026-12-21, H2: mismo mensaje; con usuario inexistente igual se calcula un hash |
 | P-03 | Abrir `panel.php` sin sesión (neg.) | Redirige a `index.php` | 2026-12-21, H2: 302 a `index.php` |
-| P-04 | Cliente abre `admin/incidencias.php` (neg.) | 403 | |
+| P-04 | Cliente abre `admin/incidencias.php` (neg.) | 403 | 2026-12-21, H4: 403 en `admin/incidencias.php` y en `admin/actualizar_incidencia.php`; sin sesión redirige a `index.php` |
 | P-05 | Admin abre `crear_incidencia.php` (neg.) | 403 | 2026-12-21, H3: 403 en `crear_incidencia.php` y en `eliminar_incidencia.php` |
 | P-06 | Cliente ve la botonera con las cuatro opciones | Crear, pendientes, finalizadas, cerrar sesión | 2026-12-21, H2: las cuatro opciones; «Cerrar sesión» es un POST con token |
 | P-07 | Registro con CAPTCHA correcto | Usuario creado con rol `cliente`; se puede loguear | 2026-12-21, H2: el código en minúsculas también vale; el usuario nuevo entra como cliente |
@@ -35,13 +35,13 @@ Datos: los del SQL de prueba. «Cliente A» y «Cliente B» son los dos clientes
 
 | ID | Prueba | Esperado | Resultado |
 |---|---|---|---|
-| P-20 | Listado completo | Todas, con nombre de usuario y categoría | |
-| P-21 | Filtros por estado, categoría, rango de fechas y combinados; fecha inválida (`2026-02-30`) | Resultados correctos; la fecha inválida avisa | |
-| P-22 | Pasar a `en_proceso` con respuesta | Guarda estado y respuesta; sin fecha de finalización | |
-| P-23 | Pasar a `resuelta` y a `rechazada` sin respuesta (neg.) | Rechaza | |
-| P-24 | Resolver con respuesta y ver `finalizadas.php` | Aparece con fecha de finalización y respuesta; reabrirla le quita la fecha | |
-| P-25 | Estadísticas | Total = pendientes + finalizadas; coincide con un `COUNT` a mano | |
-| P-26 | Empate de categorías | Muestra las dos categorías empatadas | |
+| P-20 | Listado completo | Todas, con nombre de usuario y categoría | 2026-12-21, H4: las 8, con usuario y categoría debajo del título |
+| P-21 | Filtros por estado, categoría, rango de fechas y combinados; fecha inválida (`2026-02-30`) | Resultados correctos; la fecha inválida avisa | 2026-12-21, H4: cada estado, categoría, rango (incluye el día «hasta») y combinados coinciden con `COUNT` a mano; `2026-02-30` y «desde» > «hasta» avisan y no filtran; valores inventados y arreglos se ignoran sin errores |
+| P-22 | Pasar a `en_proceso` con respuesta | Guarda estado y respuesta; sin fecha de finalización | 2026-12-21, H4: estado y respuesta guardados, `finalizada_en` en NULL; vuelve al listado con los mismos filtros |
+| P-23 | Pasar a `resuelta` y a `rechazada` sin respuesta (neg.) | Rechaza | 2026-12-21, H4: respuesta vacía o solo espacios: no cambia y se reabre el formulario de esa fila con el error |
+| P-24 | Resolver con respuesta y ver `finalizadas.php` | Aparece con fecha de finalización y respuesta; reabrirla le quita la fecha | 2026-12-21, H4: fecha de finalización puesta; el dueño la ve en finalizadas; pasar de resuelta a rechazada conserva la fecha; reabrir la borra |
+| P-25 | Estadísticas | Total = pendientes + finalizadas; coincide con un `COUNT` a mano | 2026-12-21, H4: 8 = 5 + 3, igual que los `COUNT` a mano |
+| P-26 | Empate de categorías | Muestra las dos categorías empatadas | 2026-12-21, H4: con una de Hardware de más, muestra «Hardware y Red y Wi-Fi, 3 incidencias cada una» |
 
 ## Imágenes
 
@@ -62,9 +62,9 @@ permiso» (403) a un cliente y deja pasar al administrador.
 
 | ID | Prueba | Esperado | Resultado |
 |---|---|---|---|
-| P-40 | POST a eliminar, actualizar y cerrar sesión sin token o con token falso (neg.) | Rechaza sin cambios | Parcial 2026-12-21: login, cerrar sesión (H2) y eliminar (H3) sin token o con token falso dan 400; un GET no borra ni cierra. Falta actualizar (H4) |
-| P-41 | Mandar campos con tipos raros (`id=abc`, arreglos en lugar de texto) (neg.) | Rechaza sin errores de PHP en pantalla | Parcial 2026-12-21, H2: arreglos en el login, sin errores. Falta en formularios de H3 y H4 |
-| P-42 | Título y respuesta con `<script>alert(1)</script>` | Se muestra como texto en todas las vistas | Parcial 2026-12-21, H3: el título con `<script>` sale escapado en el listado. Falta la respuesta (H4) |
+| P-40 | POST a eliminar, actualizar y cerrar sesión sin token o con token falso (neg.) | Rechaza sin cambios | 2026-12-21: login, cerrar sesión (H2), eliminar (H3) y actualizar (H4) sin token o con token falso dan 400; un GET no borra ni cierra |
+| P-41 | Mandar campos con tipos raros (`id=abc`, arreglos en lugar de texto) (neg.) | Rechaza sin errores de PHP en pantalla | 2026-12-21: arreglos en el login y en los filtros, `id=abc` en el detalle, en eliminar y en actualizar: sin errores de PHP |
+| P-42 | Título y respuesta con `<script>alert(1)</script>` | Se muestra como texto en todas las vistas | 2026-12-21: el título (H3) y la respuesta (H4) con `<script>` salen escapados |
 | P-43 | Cliente A abre `ver_incidencia.php?id=` de una de B (neg.) | 404, igual que un ID inexistente | 2026-12-21, H3: ID ajeno e inexistente dan la misma página 404; `abc`, `-1` y `1 OR 1=1` también 404; el admin ve cualquiera |
 | P-44 | Cliente A abre `imagen.php?id=` de una de B y pide la imagen por `subidas/…` (neg.) | 404 y 403 | Parcial 2026-12-21, H3: `imagen.php` da 404 a otro cliente, 302 sin sesión y 200 al dueño y al admin. El 403 de `subidas/` lo da Apache con `.htaccess` (el servidor de prueba de PHP no lo lee): falta probarlo en XAMPP u online |
 
