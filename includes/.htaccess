@@ -1,0 +1,2 @@
+# Solo se incluyen desde PHP; nunca se piden desde el navegador.
+Require all denied

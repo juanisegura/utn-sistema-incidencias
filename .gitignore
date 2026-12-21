@@ -1,0 +1,16 @@
+# Configuración del hosting (credenciales)
+includes/config.local.php
+
+# Imágenes subidas: se versiona solo la protección de la carpeta
+subidas/*
+!subidas/.htaccess
+
+# ZIP de entrega
+dist/
+
+# Editor y sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
