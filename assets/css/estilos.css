@@ -1076,9 +1076,18 @@ textarea:focus-visible {
     padding: 10px 16px;
   }
 
-  .lugar,
-  .persona-nombre {
+  .lugar {
     display: none;
+  }
+
+  /* El nombre se oculta a la vista pero lo siguen leyendo los lectores de pantalla. */
+  .persona-nombre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .persona summary {
