@@ -727,6 +727,64 @@ textarea:focus-visible {
   line-height: 28px;
 }
 
+.cifra-texto dd span {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--secundario);
+}
+
+/* ---------- Cambio de estado (listado del administrador) ---------- */
+
+.cambio {
+  position: relative;
+  display: inline-block;
+}
+
+.cambio summary {
+  min-height: 36px;
+  padding: 0 12px;
+  list-style: none;
+}
+
+.cambio summary::-webkit-details-marker {
+  display: none;
+}
+
+.cambio[open] summary {
+  border-color: var(--primario);
+  background: var(--primario-claro);
+}
+
+.cambio-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  text-align: left;
+  white-space: normal;
+}
+
+.cambio-titulo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cambio-panel textarea {
+  min-height: 110px;
+}
+
 /* ---------- Filtros ---------- */
 
 .filtros {
@@ -744,6 +802,17 @@ textarea:focus-visible {
   flex: 1 1 160px;
 }
 
+.filtros-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.conteo {
+  margin-bottom: -8px;
+  font-size: 14px;
+  color: var(--secundario);
+}
+
 /* ---------- Tablas ---------- */
 
 .marco-tabla {
@@ -756,6 +825,19 @@ textarea:focus-visible {
 .tabla {
   width: 100%;
   border-collapse: collapse;
+}
+
+/* El listado del administrador abre un panel flotante en cada fila: el contenedor no puede recortarlo. */
+.sin-recorte {
+  overflow: visible;
+}
+
+.sin-recorte thead th:first-child {
+  border-top-left-radius: var(--radio);
+}
+
+.sin-recorte thead th:last-child {
+  border-top-right-radius: var(--radio);
 }
 
 .tabla th,
@@ -790,6 +872,13 @@ textarea:focus-visible {
 .titulo-fila:hover {
   color: var(--primario);
   text-decoration: underline;
+}
+
+.detalle-fila {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--secundario);
 }
 
 .tabla .numero,
@@ -1032,6 +1121,19 @@ textarea:focus-visible {
 
   .acciones > * {
     flex: 1 1 auto;
+  }
+
+  /* En el celular el formulario se abre debajo del botón, dentro de la fila. */
+  .cambio {
+    display: block;
+  }
+
+  .cambio-panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin-top: 8px;
+    box-shadow: none;
   }
 
   /* Cada fila de la tabla se apila con el nombre del dato a la izquierda. */
