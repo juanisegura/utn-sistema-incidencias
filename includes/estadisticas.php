@@ -1,5 +1,5 @@
 <?php
-// Consultas de las estadísticas del panel del administrador (docs/contratos/datos.md).
+// Consultas de las estadísticas del panel del administrador.
 
 function totales_incidencias(): array
 {

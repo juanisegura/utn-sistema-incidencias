@@ -58,7 +58,9 @@ falso, 3 MB + 1 byte). P-12 (categoría nueva en el desplegable) se prueba en H5
 
 **Cierre:** checklist completo de `pruebas.md` y `scripts/verificar.sh` en verde. Quedan solo P-50 y P-51, que son de H6.
 
-## H6 — Entrega · Vigente
+## H6 — Entrega · Parcial
+
+Hecho en local: README, `USO_IA.txt`, empaquetado y P-51. Falta el deploy con P-50.
 
 - `README.md` final con las líneas exactas del manejo de archivos y directorios.
 - `USO_IA.txt` a partir de [`consultas-ia.md`](consultas-ia.md).

@@ -1,0 +1,95 @@
+USO DE INTELIGENCIA ARTIFICIAL
+Sistema de incidencias técnicas - PHP y MySQL, nivel intermedio
+
+Herramienta: Claude Code (Anthropic), un asistente que lee y escribe archivos
+en la carpeta del proyecto y ejecuta comandos.
+
+CÓMO LO USÉ
+
+Le pasé la consigna y las ocho unidades del curso y trabajamos por etapas: base
+de datos, acceso, cliente, administración y revisión. El código PHP, el SQL, los
+estilos y la documentación los escribió el asistente a partir de mis pedidos. Yo
+aprobé el plan antes de empezar, decidí el hosting, hice rehacer el diseño y di
+el paso de una etapa a la siguiente.
+
+Las pruebas que se nombran abajo las ejecutó el asistente contra el sitio
+funcionando, con pedidos HTTP y consultas a la base.
+
+
+CONSULTA 1 - Plan a partir de la consigna
+
+Qué pedí: que leyera la consigna y el material del curso y propusiera un plan
+antes de escribir código.
+
+Qué usé: PHP procedural como en las unidades, con PDO en lugar de mysqli porque
+la consigna lo pide. También la lectura de "pendientes": incluye las incidencias
+en proceso, porque si no quedarían fuera de las dos listas del cliente.
+
+Comprobación: cada requisito de la consigna se anotó con el archivo que lo
+resuelve y la prueba que lo verifica.
+
+
+CONSULTA 2 - Hosting
+
+Qué pedí: publicar el sitio en Vercel con la base en Supabase.
+
+Qué usé: la respuesta fue que no convenía. Vercel no ejecuta PHP de forma nativa
+y no conserva los archivos subidos, y Supabase es PostgreSQL. Descarté mi idea y
+elegí un hosting con PHP y MySQL.
+
+Comprobación: el sitio se probó en Apache con PHP 8.1 y MariaDB 10.4, un entorno
+como el de XAMPP: las imágenes se guardan en su carpeta y la sesión se mantiene.
+
+
+CONSULTA 3 - Base de datos
+
+Qué pedí: el archivo SQL con las tablas, las claves foráneas y datos de prueba.
+
+Qué usé: tres tablas (usuarios, categorias, incidencias), sin funciones que
+falten en versiones viejas de MySQL.
+
+Comprobación: se importó en MariaDB 10.4, MariaDB 11 y MySQL 8.4 sin errores. La
+clave foránea impide borrar una categoría en uso. El hash de admin123 se
+verificó con password_verify().
+
+
+CONSULTA 4 - Imágenes adjuntas
+
+Qué pedí: la parte del cliente, con la carga de imágenes que exige la consigna.
+
+Qué usé: validar con getimagesize() y no con la extensión, nombre al azar con
+random_bytes(), una carpeta por mes con mkdir() y borrado con unlink(). Está en
+includes/imagenes.php.
+
+Comprobación: se rechazaron un archivo PHP renombrado a .png, un texto
+renombrado a .jpg y un GIF. Una imagen de 3 MB justos entra y con un byte más se
+rechaza. Esa prueba mostró un error: el mensaje decía "pesa 3,0 MB; el máximo es
+3 MB". Se corrigió redondeando hacia arriba. Al eliminar la incidencia, el
+archivo desaparece de la carpeta.
+
+
+CONSULTA 5 - Filtros y estadísticas del administrador
+
+Qué pedí: el listado con filtros, el cambio de estado y las estadísticas.
+
+Qué usé: la categoría con más incidencias compara cada total con el máximo, que
+sale de una subconsulta. Con ORDER BY y LIMIT 1 se perdería un empate. Está en
+includes/estadisticas.php.
+
+Comprobación: los totales y los filtros se compararon con COUNT hechos a mano.
+Se cargó un empate a propósito y aparecieron las dos categorías. Resolver o
+rechazar sin respuesta no guarda el cambio.
+
+
+CONSULTA 6 - Revisión de seguridad
+
+Qué pedí: una revisión completa antes de entregar.
+
+Qué usé: el control del dueño va en el WHERE de la consulta, así una incidencia
+ajena responde igual que una que no existe.
+
+Comprobación: un cliente que cambia el ID de la URL recibe 404, y 403 si abre
+las páginas del administrador. Los formularios sin token o con token falso se
+rechazan. Un título con <script> se muestra como texto. La revisión encontró que
+cerrar sesión sin tener una sesión abierta daba error 400; ahora vuelve al
+inicio.
