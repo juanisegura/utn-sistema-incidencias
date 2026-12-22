@@ -9,8 +9,8 @@ H0 a H5 terminados: el sistema hace todo lo que pide la consigna y las pruebas s
 PHP 8.1 y MariaDB 10.4, como un XAMPP. El cliente se registra, crea incidencias con imagen, las ve, elimina las
 pendientes y ve las finalizadas con la respuesta. El administrador ve todas, las filtra por estado, categoría y
 fechas, cambia el estado (con respuesta obligatoria para resolver o rechazar) y tiene las estadísticas en el
-panel. Falta H6 (entrega): el subdominio en `tuportafolio.com.ar`, el deploy, el ZIP probado en limpio y
-`USO_IA.txt`.
+panel. De H6 (entrega) están el README, `USO_IA.txt` y el ZIP probado en limpio; faltan el subdominio en
+`tuportafolio.com.ar` y el deploy.
 
 ## Hitos
 
@@ -22,17 +22,17 @@ panel. Falta H6 (entrega): el subdominio en `tuportafolio.com.ar`, el deploy, el
 | H3 Cliente | Terminado | 33 pruebas con curl en verde: crear con y sin imagen, validaciones, tipo real, límite de 3 MB, nombres únicos, eliminar con `unlink()`, ID ajeno, `imagen.php` por rol, CSRF. Capturas en escritorio y celular. Diseño rehecho |
 | H4 Administración | Terminado | 30 pruebas con curl en verde: 403 al cliente, filtros simples y combinados, fechas inválidas, respuesta obligatoria, `finalizada_en`, vuelta con filtros, CSRF, estadísticas contra `COUNT` a mano y empate de categorías. Capturas en escritorio y celular |
 | H5 Revisión | Terminado | Las tres baterías en Apache + PHP 8.1 + MariaDB 10.4 sin GD; `.htaccess` de `includes/` y `subidas/` dan 403; categoría nueva en el desplegable; matriz de pantallas completa (se corrigió cerrar sesión sin sesión); accesibilidad del botón de la persona y de «sin imagen» |
-| H6 Entrega | Vigente | Subdominio en `tuportafolio.com.ar` (pedido por Juan el 2026-12-21); deploy solo con autorización |
+| H6 Entrega | Parcial | ZIP probado en una carpeta y una base vacías (P-51). Falta el subdominio en `tuportafolio.com.ar` (pedido por Juan el 2026-12-21); deploy solo con autorización |
 
 ## Entregables
 
 | Entregable | Estado |
 |---|---|
 | URL online | Sin publicar |
-| ZIP | Sin armar |
-| `sql/phpintermedio.sql` | Escrito y probado; puede sumar datos en H3/H4 |
-| `README.md` | Borrador con la instalación prevista |
-| `USO_IA.txt` | Sin escribir; registro en `docs/consultas-ia.md` |
+| ZIP | `scripts/empaquetar.sh` lo arma en `dist/tp-incidencias.zip`; rearmarlo si cambia algo antes de entregar |
+| `sql/phpintermedio.sql` | Terminado y probado |
+| `README.md` | Terminado; sumar la URL después del deploy |
+| `USO_IA.txt` | Escrito; falta la revisión del autor. Registro en `docs/consultas-ia.md` |
 
 ## Datos de la entrega
 

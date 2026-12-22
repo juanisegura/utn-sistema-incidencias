@@ -48,9 +48,9 @@ Qué pedí: el archivo SQL con las tablas, las claves foráneas y datos de prueb
 Qué usé: tres tablas (usuarios, categorias, incidencias), sin funciones que
 falten en versiones viejas de MySQL.
 
-Comprobación: se importó en MariaDB 10.4, MariaDB 11 y MySQL 8.4 sin errores ni
-advertencias. La clave foránea impide borrar una categoría en uso. El hash de
-admin123 se verificó con password_verify().
+Comprobación: se importó en MariaDB 10.4, MariaDB 11 y MySQL 8.4 sin errores. La
+clave foránea impide borrar una categoría en uso. El hash de admin123 se
+verificó con password_verify().
 
 
 CONSULTA 4 - Imágenes adjuntas
