@@ -6,8 +6,6 @@ atiende, les cambia el estado y responde.
 
 Trabajo práctico de PHP y MySQL, nivel intermedio.
 
-> Estado: en desarrollo. Las secciones marcadas como *(pendiente)* se completan antes de la entrega.
-
 ## Requisitos
 
 - PHP 8.1 o superior con la extensión `pdo_mysql` (GD es opcional: sin GD el CAPTCHA pasa a ser una suma).
@@ -16,13 +14,15 @@ Trabajo práctico de PHP y MySQL, nivel intermedio.
 
 ## Instalación local (XAMPP)
 
-1. Copiar la carpeta del proyecto dentro de `htdocs`, por ejemplo `htdocs/incidencias`.
+1. Descomprimir el ZIP dentro de `htdocs`. Queda la carpeta `htdocs/incidencias`.
 2. Abrir phpMyAdmin e importar `sql/phpintermedio.sql`. El archivo crea la base `phpintermedio`, las tablas y
    los datos de prueba.
 3. Entrar a `http://localhost/incidencias/`.
 
 La conexión ya está configurada con los datos de la consigna en `includes/config.php`: servidor `localhost`,
 usuario `root`, sin contraseña, base `phpintermedio`. No hace falta tocar nada.
+
+En Linux o macOS, Apache tiene que poder escribir en `subidas/` para guardar las imágenes.
 
 ## Usuarios de prueba
 
@@ -102,7 +102,8 @@ siempre como parámetros.
 index.php, registro.php, panel.php, …   páginas (nombres de la consigna)
 admin/                                   páginas del administrador
 includes/                                conexión, sesión, CSRF, imágenes y plantilla
-assets/css/                              estilos
+assets/                                  estilos y tipografías
 subidas/                                 imágenes subidas (una carpeta por mes)
 sql/phpintermedio.sql                    estructura y datos de prueba
+USO_IA.txt                               consultas hechas a una IA y cómo se comprobaron
 ```
