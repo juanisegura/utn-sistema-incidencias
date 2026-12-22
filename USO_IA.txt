@@ -1,32 +1,66 @@
 USO DE INTELIGENCIA ARTIFICIAL
 Sistema de incidencias técnicas - PHP y MySQL, nivel intermedio
 
-Herramienta: Claude Code (Anthropic), un asistente que lee y escribe archivos
-en la carpeta del proyecto y ejecuta comandos.
-
-CÓMO LO USÉ
-
-Le pasé la consigna y las ocho unidades del curso y trabajamos por etapas: base
-de datos, acceso, cliente, administración y revisión. El código PHP, el SQL, los
-estilos y la documentación los escribió el asistente a partir de mis pedidos. Yo
-aprobé el plan antes de empezar, decidí el hosting, hice rehacer el diseño y di
-el paso de una etapa a la siguiente.
-
-Las pruebas que se nombran abajo las ejecutó el asistente contra el sitio
-funcionando, con pedidos HTTP y consultas a la base.
+Herramienta: Claude Code (Anthropic), un asistente que trabaja sobre la carpeta
+del proyecto: lee y escribe archivos y ejecuta comandos.
 
 
-CONSULTA 1 - Plan a partir de la consigna
+CÓMO TRABAJAMOS
 
-Qué pedí: que leyera la consigna y el material del curso y propusiera un plan
-antes de escribir código.
+1. Punto de partida: consigna y material del curso
 
-Qué usé: PHP procedural como en las unidades, con PDO en lugar de mysqli porque
-la consigna lo pide. También la lectura de "pendientes": incluye las incidencias
+Antes de escribir una línea de código le cargué la consigna completa y la
+documentación de las ocho unidades de la materia. Con ese material definimos:
+
+- El alcance: la consigna quedó desarmada en 42 requisitos numerados, cada uno
+  con el archivo que lo resuelve y la prueba que lo verifica (docs/consigna.md).
+- Las tecnologías disponibles: solo lo visto en clase. PHP procedural con
+  sesiones, PDO para la base porque la consigna lo pide, MySQL, y la librería
+  GD para el CAPTCHA. Nada de frameworks ni librerías externas.
+- La documentación, de forma estructurada y antes del código: arquitectura,
+  contratos de cada pantalla, 14 decisiones registradas con su motivo
+  (docs/adr/), el plan por etapas (docs/roadmap.md), 37 pruebas definidas de
+  antemano (docs/pruebas.md) y los riesgos (docs/riesgos.md).
+
+2. Desarrollo por etapas
+
+El trabajo se dividió en siete etapas: definición, base de datos, acceso,
+cliente, administración, revisión y entrega. En cada una el asistente escribía
+el código y las pruebas de esa parte; yo revisaba el resultado y daba el paso a
+la siguiente. Ninguna etapa se cerró sin sus pruebas en verde.
+
+3. Pruebas
+
+Las pruebas las ejecutó el asistente contra el sistema funcionando, con pedidos
+HTTP y consultas a la base, primero en un entorno como XAMPP (Apache, PHP 8.1 y
+MariaDB 10.4) y al final en el sitio publicado.
+
+4. Qué decidí yo
+
+Aprobé el plan y el contexto del sistema (la mesa de ayuda de un laboratorio
+de informática) antes de empezar, elegí el hosting, hice rehacer el diseño dos
+veces hasta que quedó como quería y revisé cada etapa antes de seguir.
+
+
+CONSULTAS
+
+Para cada una: qué pedí, qué parte de la respuesta usé y cómo comprobé que
+funcionaba.
+
+
+CONSULTA 1 - Alcance, tecnologías y documentación
+
+Qué pedí: que leyera la consigna y el material de las ocho unidades, definiera
+el alcance y las tecnologías que podía usar según lo visto en clase, y armara
+toda la documentación del proyecto antes del código.
+
+Qué usé: el plan por etapas, PHP procedural con PDO y la lista de requisitos.
+También una interpretación de la consigna: "pendientes" incluye las incidencias
 en proceso, porque si no quedarían fuera de las dos listas del cliente.
 
-Comprobación: cada requisito de la consigna se anotó con el archivo que lo
-resuelve y la prueba que lo verifica.
+Comprobación: cada requisito de la consigna quedó anotado con su archivo y su
+prueba. Al final de cada etapa se revisó esa tabla para que no quedara ninguno
+sin cubrir.
 
 
 CONSULTA 2 - Hosting
@@ -34,11 +68,11 @@ CONSULTA 2 - Hosting
 Qué pedí: publicar el sitio en Vercel con la base en Supabase.
 
 Qué usé: la respuesta fue que no convenía. Vercel no ejecuta PHP de forma nativa
-y no conserva los archivos subidos, y Supabase es PostgreSQL. Descarté mi idea y
-elegí un hosting con PHP y MySQL.
+y no conserva los archivos subidos, y Supabase es PostgreSQL, no MySQL. Descarté
+mi idea y elegí un hosting con PHP y MySQL.
 
-Comprobación: el sitio se probó en Apache con PHP 8.1 y MariaDB 10.4, un entorno
-como el de XAMPP: las imágenes se guardan en su carpeta y la sesión se mantiene.
+Comprobación: el sitio publicado guarda las imágenes en su carpeta y mantiene la
+sesión. El recorrido completo de pruebas pasó online.
 
 
 CONSULTA 3 - Base de datos
@@ -53,7 +87,19 @@ clave foránea impide borrar una categoría en uso. El hash de admin123 se
 verificó con password_verify().
 
 
-CONSULTA 4 - Imágenes adjuntas
+CONSULTA 4 - Diseño
+
+Qué pedí: cambiar el estilo visual, que no me gustaba, tomando como referencia
+otro sistema con menú lateral. La segunda versión tampoco se parecía a la
+referencia y pedí corregirla.
+
+Qué usé: la tercera versión, con la estructura de la referencia y una paleta
+propia.
+
+Comprobación: revisé cada pantalla en la computadora y en el celular.
+
+
+CONSULTA 5 - Imágenes adjuntas
 
 Qué pedí: la parte del cliente, con la carga de imágenes que exige la consigna.
 
@@ -68,7 +114,7 @@ rechaza. Esa prueba mostró un error: el mensaje decía "pesa 3,0 MB; el máximo
 archivo desaparece de la carpeta.
 
 
-CONSULTA 5 - Filtros y estadísticas del administrador
+CONSULTA 6 - Filtros y estadísticas del administrador
 
 Qué pedí: el listado con filtros, el cambio de estado y las estadísticas.
 
@@ -81,7 +127,7 @@ Se cargó un empate a propósito y aparecieron las dos categorías. Resolver o
 rechazar sin respuesta no guarda el cambio.
 
 
-CONSULTA 6 - Revisión de seguridad
+CONSULTA 7 - Revisión de seguridad
 
 Qué pedí: una revisión completa antes de entregar.
 
@@ -93,3 +139,16 @@ las páginas del administrador. Los formularios sin token o con token falso se
 rechazan. Un título con <script> se muestra como texto. La revisión encontró que
 cerrar sesión sin tener una sesión abierta daba error 400; ahora vuelve al
 inicio.
+
+
+CONSULTA 8 - Entrega
+
+Qué pedí: armar el ZIP, publicar el sitio y probar los dos como los va a usar
+el docente.
+
+Qué usé: un script que arma el ZIP solo con los archivos del sistema, y otro
+que recorre el sitio online con los usuarios de prueba y borra lo que crea.
+
+Comprobación: el ZIP se descomprimió en una carpeta nueva con una base vacía y
+root sin contraseña: importó, entró admin y funcionó sin tocar archivos. En el
+sitio publicado pasaron las 19 comprobaciones del recorrido.
