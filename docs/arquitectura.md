@@ -41,7 +41,10 @@ tp-utn-web/
 ├── scripts/
 │   ├── verificar.sh           php -l y chequeos rápidos
 │   ├── base-local.sh          importa el SQL en los motores de prueba locales
-│   └── empaquetar.sh          arma el ZIP de entrega
+│   ├── empaquetar.sh          arma el ZIP de entrega
+│   ├── probar-sitio.sh        recorrido con pedidos HTTP, local u online
+│   ├── configurar-hosting.sh  guarda los datos de la base en el servidor
+│   └── publicar.sh            sube el sitio al hosting
 ├── docs/                      documentación interna (no va en el ZIP)
 ├── README.md
 ├── USO_IA.txt
