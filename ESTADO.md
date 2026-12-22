@@ -22,7 +22,7 @@ panel. De H6 (entrega) están el README, `USO_IA.txt`, el ZIP probado en limpio 
 | H3 Cliente | Terminado | 33 pruebas con curl en verde: crear con y sin imagen, validaciones, tipo real, límite de 3 MB, nombres únicos, eliminar con `unlink()`, ID ajeno, `imagen.php` por rol, CSRF. Capturas en escritorio y celular. Diseño rehecho |
 | H4 Administración | Terminado | 30 pruebas con curl en verde: 403 al cliente, filtros simples y combinados, fechas inválidas, respuesta obligatoria, `finalizada_en`, vuelta con filtros, CSRF, estadísticas contra `COUNT` a mano y empate de categorías. Capturas en escritorio y celular |
 | H5 Revisión | Terminado | Las tres baterías en Apache + PHP 8.1 + MariaDB 10.4 sin GD; `.htaccess` de `includes/` y `subidas/` dan 403; categoría nueva en el desplegable; matriz de pantallas completa (se corrigió cerrar sesión sin sesión); accesibilidad del botón de la persona y de «sin imagen» |
-| H6 Entrega | Parcial | ZIP probado en una carpeta y una base vacías (P-51); sitio publicado con base propia. `scripts/probar-sitio.sh` en verde el 2026-12-22. Falta un registro a mano online (P-07) y la revisión de `USO_IA.txt` por el autor |
+| H6 Entrega | Terminado | ZIP probado en una carpeta y una base vacías (P-51); sitio publicado con base propia; P-50 completo el 2026-12-22 (`scripts/probar-sitio.sh` en verde y registro a mano online); `USO_IA.txt` revisado por el autor |
 
 ## Entregables
 

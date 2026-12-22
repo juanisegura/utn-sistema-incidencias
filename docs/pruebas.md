@@ -83,6 +83,6 @@ permiso» (403) a un cliente y deja pasar al administrador.
 | ID | Prueba | Esperado | Resultado |
 |---|---|---|---|
 | P-53 | Abrir la URL online sin la clave de acceso y con una incorrecta (neg.) | 401 | |
-| P-50 | Recorrido completo en la URL online | P-01, P-07, P-10, P-22, P-30 y P-35 pasan online | 2026-12-22: `scripts/probar-sitio.sh` en verde (19 comprobaciones, borra lo que crea). Falta el registro a mano (P-07, con CAPTCHA) |
+| P-50 | Recorrido completo en la URL online | P-01, P-07, P-10, P-22, P-30 y P-35 pasan online | 2026-12-22: `scripts/probar-sitio.sh` en verde (19 comprobaciones, borra lo que crea). Registro a mano con CAPTCHA hecho por el autor el mismo día: funciona |
 | P-51 | ZIP descomprimido en una carpeta nueva, base vacía, `root` sin contraseña | Importa, inicia sesión con `admin` y funciona sin tocar archivos | 2026-12-21, H6: Apache con PHP 8.1 sin GD y MariaDB 10.4, `localhost` por socket: importa, entra `admin` y pasan 25 comprobaciones (registro, crear, imágenes, eliminar, cambio de estado, finalizadas, IDs ajenos, 403) sin avisos de PHP |
 | P-52 | Importar `sql/phpintermedio.sql` en una base vacía | Sin errores ni advertencias | 2026-12-21, H1: MariaDB 10.4.34, MariaDB 11.8 y MySQL 8.4 sin errores; la FK impide borrar una categoría usada |
