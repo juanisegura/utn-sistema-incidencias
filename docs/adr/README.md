@@ -19,6 +19,7 @@ estado «Reemplazado por ADR-NNNN».
 | [0011](0011-contenido-del-zip-de-entrega.md) | El ZIP lleva solo lo que el corrector necesita | Aceptado |
 | [0012](0012-registro-honesto-del-uso-de-ia.md) | `USO_IA.txt` a partir de un registro real | Aceptado |
 | [0013](0013-estadistica-con-subconsulta-y-empates.md) | Categoría con más incidencias por subconsulta, con empates | Aceptado |
+| [0014](0014-acceso-con-clave-al-sitio-online.md) | El sitio online pide un usuario y una clave antes de entrar | Aceptado |
 
 ## Plantilla
 

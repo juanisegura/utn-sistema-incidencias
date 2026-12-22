@@ -6,6 +6,18 @@ atiende, les cambia el estado y responde.
 
 Trabajo práctico de PHP y MySQL, nivel intermedio.
 
+## Sitio online
+
+<https://incidencias.tuportafolio.com.ar>
+
+Antes de mostrar el sitio, el navegador pide un acceso general:
+
+- Usuario: `utn`
+- Contraseña: `mesa-de-ayuda-2026`
+
+Después se inicia sesión con cualquiera de los [usuarios de prueba](#usuarios-de-prueba). En la instalación
+local este acceso no existe.
+
 ## Requisitos
 
 - PHP 8.1 o superior con la extensión `pdo_mysql` (GD es opcional: sin GD el CAPTCHA pasa a ser una suma).
